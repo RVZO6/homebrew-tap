@@ -1,9 +1,9 @@
 cask "pi" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.8.0"
-  sha256 arm: "d5e34f47eea56ec0aad6ef1a3bebb7256dc33392cae5b642f51a35a8443604c4",
-         intel: "54f3bfabcac202c0787aa80e5948798e4d35afeed8e492dab8e11e1cad21eccb"
+  version "1.9.0"
+  sha256 arm: "44f7e12c56ab2e444014dfc1ac5356be074f035d581da2b308514216aa2d38b9",
+         intel: "e19cb8c6e05d7278af059d715027355962b886bea9d56b5f828a77d8df7a04b5"
 
   url "https://github.com/earendil-works/pi/releases/download/v#{version}/pi-darwin-#{arch}.tar.gz"
   name "Pi"
