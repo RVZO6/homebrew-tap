@@ -1,0 +1,53 @@
+name: Update Hermes Light
+
+on:
+  schedule:
+    - cron: "4-59/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Casks/hermes-light.rb
+      - scripts/**
+      - tests/**
+      - .github/workflows/update-hermes-light.yml
+
+concurrency:
+  group: update-hermes-light
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+
+      - name: Test updater
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check upstream release
+        id: release
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update-hermes-light.py
+
+      - name: Commit verified release
+        if: steps.release.outputs.updated == 'true'
+        env:
+          LIGHT_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          git diff --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Casks/hermes-light.rb
+          git commit -m "Update Hermes Light to $LIGHT_VERSION"
+          git push origin HEAD:main
