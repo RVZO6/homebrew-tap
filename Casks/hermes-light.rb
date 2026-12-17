@@ -1,6 +1,6 @@
 cask "hermes-light" do
-  version "1.0.4"
-  sha256 "bca88c6ff20645a9f368edd48b0e25332bb5bbfadc1e52a0a918ad86d7fc5223"
+  version "1.0.5"
+  sha256 "359a9dc2bc7c2da57d75f3b0ecaadbc5dfbc3fba84c902cfb0a0d56f5e3f5b4f"
 
   url "https://github.com/RVZO6/hermes-light/releases/download/v#{version}/HermesLight-#{version}-mac-arm64.zip"
   name "Hermes Light"
